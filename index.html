@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как делать вирусные мультики через Claude | ИИ Мастодонт</title>
+<!-- seo:start -->
+<meta name="description" content="Плагин для Claude Code, мастер-промпт на 10 идей и сценарий, промпты героев для Tripo и все шаги из ролика: от пустого чата до 3D-мультика.">
+<link rel="canonical" href="https://aimastodont.com/multiki-claude/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ИИ Мастодонт"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как делать вирусные мультики через Claude"><meta property="og:description" content="Плагин для Claude Code, мастер-промпт на 10 идей и сценарий, промпты героев для Tripo и все шаги из ролика: от пустого чата до 3D-мультика."><meta property="og:url" content="https://aimastodont.com/multiki-claude/"><meta property="og:image" content="https://aimastodont.com/multiki-claude/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Article","headline":"Как делать вирусные мультики через Claude","description":"Плагин для Claude Code, мастер-промпт на 10 идей и сценарий, промпты героев для Tripo и все шаги из ролика: от пустого чата до 3D-мультика.","inLanguage":"ru","mainEntityOfPage":"https://aimastodont.com/multiki-claude/","datePublished":"2026-12-24","dateModified":"2026-12-24",
+  "author":{"@type":"Organization","name":"ИИ Мастодонт","url":"https://aimastodont.com/"},"publisher":{"@type":"Organization","name":"ИИ Мастодонт","url":"https://aimastodont.com/"},"image":"https://aimastodont.com/multiki-claude/img/hero.jpg"},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ИИ Мастодонт","item":"https://aimastodont.com/"},{"@type":"ListItem","position":2,"name":"Как делать вирусные мультики через Claude","item":"https://aimastodont.com/multiki-claude/"}]}
+]}
+</script>
+<!-- seo:end -->
+<style>
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-Semibold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/Onest-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Blender";src:url("fonts/BlenderPro-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+/* палитра снята с кадров ролика: чёрно-белая плёнка и один красный акцент */
+:root{--bg:#070707;--bg2:#0E0E0F;--bg3:#171718;--ink:#EFECE8;--dim:#9A948D;
+--line:rgba(239,236,232,.09);--line2:rgba(239,236,232,.2);
+--a1:#FF3B2F;--a2:#FF8A4C;--neon:#FF6A58;
+--pad:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--a1) var(--bg2)}
+html::-webkit-scrollbar{width:12px}
+html::-webkit-scrollbar-track{background:var(--bg2)}
+html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:8px;border:3px solid var(--bg2)}
+html::-webkit-scrollbar-thumb:hover{background:var(--a1)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,sans-serif;
+font-size:clamp(16px,1.05vw,18px);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(900px 600px at 8% 30%,rgba(255,59,47,.06),transparent 65%),
+radial-gradient(800px 560px at 96% 72%,rgba(255,138,76,.05),transparent 65%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:url(#g);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.aura{position:fixed;width:640px;height:640px;left:-999px;top:-999px;pointer-events:none;z-index:1;
+transform:translate(-50%,-50%);
+background:radial-gradient(circle,rgba(255,59,47,.09),rgba(255,138,76,.035) 40%,transparent 64%)}
+.bar{position:fixed;left:0;top:0;height:3px;width:0;z-index:200;
+background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 18px rgba(255,59,47,.6)}
+
+nav{position:sticky;top:0;z-index:90;background:rgba(7,7,7,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--a1) 30%,var(--a2) 70%,transparent)}
+.nav-in{display:flex;align-items:center;gap:22px;height:64px}
+.brand{font-family:"Benzin";font-weight:800;font-size:clamp(14px,1.3vw,17px);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+color:var(--dim);text-decoration:none;padding:9px 13px;border-radius:3px;transition:color .25s,background .25s}
+.nav-links a:hover{color:var(--ink);background:rgba(239,236,232,.06)}
+@media(max-width:560px){.nav-links a{padding:8px 8px;font-size:12px;letter-spacing:.1em}.nav-in{gap:10px}}
+@media(max-width:400px){.nav-links a:last-child{display:none}}
+
+/* ШАПКА: кадр в родной пропорции 2048x1152, параллакс 0.06 */
+.hero{position:relative;height:min(56.25vw,calc(100vh - 64px),1075px);min-height:560px;overflow:hidden;background:var(--bg);
+border-bottom:1px solid rgba(239,236,232,.14)}
+.hero-frame{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+height:100%;aspect-ratio:2048/1152;max-width:100%;overflow:hidden;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.hero-img{display:block;width:100%;height:100%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(180deg,rgba(7,7,7,.32) 0%,rgba(7,7,7,0) 9%,rgba(7,7,7,0) 40%,rgba(7,7,7,.55) 60%,rgba(7,7,7,.9) 80%,#070707 100%)}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:3;width:min(1080px,100%);margin:0 auto;
+padding:0 var(--pad) clamp(40px,5vw,80px)}
+.badge{display:inline-block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.26em;
+text-transform:uppercase;color:var(--a1);border:1px solid rgba(255,59,47,.7);padding:7px 14px 6px;border-radius:2px;
+background:rgba(7,7,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+h1{font-family:"Benzin";font-weight:800;text-transform:uppercase;margin:22px 0 0;max-width:20ch;
+font-size:clamp(26px,3.6vw,54px);line-height:1.04;letter-spacing:-.01em;
+text-shadow:0 6px 40px rgba(0,0,0,.9)}
+h1 em{font-style:normal;color:var(--neon);
+text-shadow:0 0 18px rgba(255,59,47,.9),0 0 46px rgba(255,59,47,.55),0 0 90px rgba(255,100,60,.4),0 4px 22px rgba(0,0,0,.95)}
+.sub{margin:18px 0 0;color:#D2CDC6;max-width:52ch;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.watch{display:inline-flex;align-items:center;gap:11px;margin-top:28px;
+background:linear-gradient(100deg,var(--a1),var(--a2));color:#070707;
+font-family:"Blender";font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+padding:15px 28px 14px;border-radius:3px;text-decoration:none;
+box-shadow:0 12px 34px rgba(255,59,47,.28);transition:transform .22s,box-shadow .22s}
+.watch .ico{stroke:currentColor;width:22px;height:22px}
+.watch:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 46px rgba(255,138,76,.38)}
+@media(max-width:980px){
+.hero{height:auto;overflow:visible}
+.hero-frame{position:relative;left:0;transform:none;width:100%;height:auto;max-width:none;
+-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.hero-img{height:auto;aspect-ratio:2048/1152}
+.hero::after{display:none}
+.hero-in{position:relative;margin-top:clamp(-90px,-9vw,-40px);padding-bottom:48px}
+}
+
+section{padding:clamp(56px,7vw,110px) 0;position:relative;z-index:2}
+h2{font-family:"Benzin";font-weight:700;text-transform:uppercase;margin:0 0 36px;
+font-size:clamp(22px,3vw,42px);line-height:1.05;letter-spacing:-.005em}
+h2 + .h2-note{margin:-22px 0 34px;color:var(--dim);max-width:60ch}
+h3{font-family:"Benzin";font-weight:600;text-transform:uppercase;margin:0 0 16px;
+font-size:clamp(17px,1.7vw,24px);line-height:1.18;hyphens:auto}
+
+/* ИНСТРУКЦИЯ СРАЗУ ПОД ШАПКОЙ */
+.lm-sec{padding-top:clamp(40px,5vw,72px)}
+.lm{background:linear-gradient(155deg,var(--bg3),var(--bg2));border:1px solid var(--line2);border-radius:10px;
+padding:clamp(24px,4vw,54px);position:relative;overflow:hidden;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 44px rgba(255,59,47,.10),0 30px 70px rgba(0,0,0,.5)}50%{box-shadow:0 0 90px rgba(255,59,47,.22),0 30px 70px rgba(0,0,0,.5)}}
+.lm::before{content:"";position:absolute;right:-110px;top:-110px;width:340px;height:340px;pointer-events:none;
+background:radial-gradient(circle,rgba(255,59,47,.16),transparent 68%)}
+.lm::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),transparent)}
+.lm > *{position:relative}
+.lm h2{margin:0 0 18px}
+.lm p{margin:0 0 10px;color:#D2CDC6;max-width:62ch}
+.lm-btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;
+font-family:"Blender";font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+padding:15px 26px 14px;border-radius:3px;transition:transform .22s,box-shadow .22s,border-color .22s,color .22s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:linear-gradient(100deg,var(--a1),var(--a2));color:#070707;border:0;box-shadow:0 12px 34px rgba(255,59,47,.28)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(255,138,76,.38)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--a1);color:var(--a1);box-shadow:0 0 22px rgba(255,59,47,.25)}
+.btn .i-ok{display:none}.btn.done .i-ok{display:block}.btn.done .i-cp{display:none}
+@media(max-width:560px){.btn{width:100%}}
+.lm .pr{margin:0}
+.lm .pr-body{max-height:420px}
+
+/* что научишься */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;perspective:1100px}
+.card{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line);
+border-radius:8px;padding:30px 26px 28px;position:relative;overflow:hidden;
+transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.card::after{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;pointer-events:none;
+background:radial-gradient(circle,rgba(255,59,47,.11),transparent 68%)}
+.card:hover{border-color:var(--line2);box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.card .ico{width:40px;height:40px;stroke-width:1.5;margin-bottom:20px;display:block}
+.card p{margin:0;color:#D2CDC6}
+
+/* инструменты и ссылки */
+.tools{display:grid;gap:11px}
+.tool{display:flex;align-items:center;gap:18px;background:var(--bg2);border:1px solid var(--line);
+border-radius:6px;padding:18px 24px;text-decoration:none;color:inherit;
+position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.tool::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+background:linear-gradient(180deg,var(--a1),var(--a2));transform:scaleY(0);transition:transform .3s}
+.tool:hover{border-color:var(--line2);transform:translateX(6px);background:var(--bg3)}
+.tool:hover::before{transform:scaleY(1)}
+.tool .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tool .nm{font-family:"Blender";font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.tool .ds{color:var(--dim);font-size:.92em;line-height:1.5}
+.tool .host{color:var(--dim);font-size:.85em;overflow-wrap:anywhere}
+.pill{font-family:"Blender";font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+padding:6px 12px 5px;border-radius:2px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.pill.free{color:var(--a2);border-color:rgba(255,138,76,.45)}
+.tool .go{width:20px;height:20px;stroke:var(--dim);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:stroke .25s,transform .25s}
+.tool:hover .go{stroke:var(--a1);transform:translate(2px,-2px)}
+@media(max-width:560px){.tool{flex-wrap:wrap;gap:12px 14px;padding:16px 18px}.tool .txt{flex-basis:calc(100% - 44px)}}
+
+/* ШАГИ: полый номер отдельной колонкой, прилипает */
+.step{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:clamp(18px,2.6vw,42px);
+background:linear-gradient(155deg,var(--bg3),var(--bg2) 62%);border:1px solid var(--line);
+border-radius:10px;padding:clamp(26px,3.2vw,46px);margin-bottom:18px;position:relative;
+box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:10px 10px 0 0;
+background:linear-gradient(90deg,var(--a1),var(--a2),transparent)}
+.step::after{content:"";position:absolute;right:0;top:0;width:340px;height:340px;max-width:60%;pointer-events:none;border-radius:0 10px 0 0;
+background:radial-gradient(circle at 100% 0,rgba(255,59,47,.09),transparent 66%)}
+.num{font-family:"Benzin";font-weight:800;font-size:clamp(40px,4vw,72px);line-height:.85;color:transparent;
+-webkit-text-stroke:1.5px rgba(255,59,47,.75);white-space:nowrap;letter-spacing:-.03em;max-width:100%;
+position:sticky;top:100px;align-self:start;justify-self:start}
+.step-body{min-width:0;position:relative;z-index:1}
+@media(max-width:760px){.step{grid-template-columns:1fr;gap:14px}.num{position:static;font-size:44px}}
+.lead{color:#D2CDC6;margin:0 0 20px;max-width:64ch}
+.acts{list-style:none;padding:0;margin:0 0 18px}
+.acts li{position:relative;padding-left:24px;margin-bottom:10px;max-width:66ch}
+.acts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;
+background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 10px rgba(255,59,47,.5)}
+.acts a,.lead a{color:var(--a1)}
+
+/* блок текста (инструкция) */
+.pr{margin:20px 0 22px;background:#080808;border:1px solid var(--line);border-radius:0 6px 6px 0;position:relative;
+box-shadow:0 18px 46px rgba(0,0,0,.6),0 0 40px rgba(255,59,47,.06),inset 0 1px 0 rgba(255,255,255,.05)}
+.pr::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;z-index:1;
+background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:0 0 14px rgba(255,59,47,.45)}
+.pr-top{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;border-bottom:1px solid var(--line);
+background:linear-gradient(180deg,rgba(255,59,47,.05),transparent);border-radius:0 6px 0 0}
+.pr-lab{font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--a1)}
+.pr-body{margin:0;padding:18px 18px 20px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:#E2DED8;
+font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.86em;line-height:1.62;
+max-height:340px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--a1) #080808}
+.pr-body::-webkit-scrollbar{width:9px}
+.pr-body::-webkit-scrollbar-track{background:#080808}
+.pr-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:5px}
+
+/* цифры ступени и подсказки */
+.note{display:flex;gap:14px;align-items:flex-start;border-radius:6px;padding:15px 18px;margin:16px 0 0;font-size:.95em}
+.note .ico{width:22px;height:22px;margin-top:2px}
+.note b{display:block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.set{background:rgba(255,59,47,.05);border:1px solid rgba(255,59,47,.22);margin:0 0 20px}
+.set b{color:var(--a1)}
+.tip{background:rgba(255,138,76,.05);border:1px solid rgba(255,138,76,.24)}
+.tip b{color:var(--a2)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.chip{display:inline-block;padding:3px 10px;border:1px solid var(--line2);border-radius:3px;background:rgba(7,7,7,.5);white-space:nowrap}
+.sep{color:var(--dim);padding:0 2px}
+
+/* кадры во всю ширину, в родной пропорции */
+.shot{position:relative;margin:clamp(52px,7vw,110px) 0;
+--gut:clamp(16px,3.2vw,64px);width:calc(100vw - var(--gut)*2);margin-left:calc(50% - 50vw + var(--gut))}
+.shot-frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:2048/1152;background:var(--bg2);
+box-shadow:0 44px 100px rgba(0,0,0,.7),0 0 0 1px var(--line)}
+.shot-frame img{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+.shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse 62% 70% at 0% 100%,rgba(7,7,7,.9),rgba(7,7,7,.55) 45%,transparent 72%)}
+.shot figcaption{position:absolute;left:0;bottom:0;z-index:2;padding:clamp(24px,3.6vw,60px);max-width:min(46%,640px);
+font-family:"Benzin";font-weight:700;text-transform:uppercase;font-size:clamp(18px,2.3vw,36px);line-height:1.12;
+text-shadow:0 4px 26px rgba(0,0,0,.9)}
+.shot .k{display:block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.26em;
+color:var(--a1);margin-bottom:12px;text-shadow:none}
+@media(max-width:760px){
+.shot-frame::after{display:none}
+.shot figcaption{position:static;max-width:none;padding:18px 4px 0}
+}
+
+[data-rv]{opacity:0;transform:translateY(34px) scale(.985);
+transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+[data-rv]{opacity:1;transform:none;transition:none}
+.hero-img,.shot-frame img{transform:none!important}.aura{display:none}.lm{animation:none}}
+
+/* строка про Хаб */
+.hub{padding:clamp(20px,3vw,40px) 0 clamp(56px,7vw,100px)}
+.hub a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+font-family:"Blender";font-weight:700;font-size:clamp(16px,1.4vw,20px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:color .25s}
+.hub a b{color:var(--a1);font-weight:700}
+.hub a:hover{color:var(--a1)}
+.hub .go{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+footer{border-top:1px solid var(--line);padding:44px 0 66px;position:relative;z-index:2}
+.f-in{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.f-in .tag{color:var(--dim);font-size:.92em}
+.f-in a{margin-left:auto;color:var(--a1);text-decoration:none;font-family:"Blender";font-weight:700;
+font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.f-in a:hover{color:var(--a2)}
+::selection{background:var(--a1);color:#070707}
+.cp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:3px;
+font-family:"Blender";font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px 7px;transition:color .2s,border-color .2s}
+.cp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cp:hover,.cp.done{color:var(--a1);border-color:var(--a1)}.cp .i-ok{display:none}.cp.done .i-ok{display:block}.cp.done .i-cp{display:none}
+.pr-lab{min-width:0}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113751259', 'ym');
+
+    ym(113751259, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3B2F"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.4v5.2l4.4-2.6z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.5 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M10 14.5h4"/></symbol>
+<symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="10" rx="1.6"/><circle cx="8.5" cy="11.5" r="2.6"/><circle cx="15.5" cy="11.5" r="2.6"/><path d="M5 16.5v3M9 16.5v2M13 16.5v2M17 16.5v3"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15"/><path d="M4.5 7 2 13a3 3 0 0 0 5 0zM19.5 7 17 13a3 3 0 0 0 5 0z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 10.5h10.2l2-7.5H6.6"/><circle cx="9" cy="18.6" r="1.4"/><circle cx="16.6" cy="18.6" r="1.4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4 16.5v2.5A1.5 1.5 0 0 0 5.5 20.5h13a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path d="M8.5 20.5h7M12 17v3.5M12 4.5V17M3 10.75h18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H10l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z"/><path d="M7.5 9.5h9M7.5 12.5h6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.3A3 3 0 0 0 7 17.5a2.8 2.8 0 0 0 5 1.2V5.8a2.6 2.6 0 0 0-2.5-1.3z"/><path d="M14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.3 3 3 0 0 1-2.5 4.7 2.8 2.8 0 0 1-5 1.2"/><path d="M9 10.5c1 0 1.8.6 2 1.5M15 10.5c-1 0-1.8.6-2 1.5"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M3.5 7h9.5M17.5 7h3M3.5 17h3.5M11.5 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9.2" cy="17" r="2.2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18.2h6M10.2 21h3.6"/><path d="M12 3a6.2 6.2 0 0 0-3.7 11.2c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6.2 6.2 0 0 0 12 3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M6.5 7h11v4.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.8"/><path d="M7.5 4.5v15M16.5 4.5v15M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.2v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.5 8-4.5M12 11.7v9.5"/></symbol>
+<symbol id="i-bone" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.7v7.8M5 9.5h14M12 14.5 8 21M12 14.5 16 21"/><circle cx="5" cy="9.5" r="1"/><circle cx="19" cy="9.5" r="1"/></symbol>
+<symbol id="i-comp" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+</defs></svg>
+
+<div class="bar" id="bar"></div>
+<div class="aura" id="aura"></div>
+<nav><div class="wrap nav-in"><a class="brand" href="#top">Мастодонт</a>
+<div class="nav-links"><a href="#plagin">Плагин</a><a href="#steps">Шаги</a><a href="#links">Ссылки</a></div></div></nav>
+
+<header class="hero" id="top">
+<div class="hero-frame"><img class="hero-img" id="heroimg" src="img/hero.jpg" width="2048" height="1152" alt="Мастодонт сдёргивает ткань с робота-скелета с красным глазом" fetchpriority="high"></div>
+<div class="hero-in"><span class="badge" data-rv>Материалы к уроку</span>
+<h1 data-rv>Вирусные <em>мультики</em> через Claude</h1>
+<p class="sub" data-rv>От пустого чата до 3D-мультика с настоящими героями. Плагин, мастер-промпт и все шаги из ролика.</p>
+<a class="watch" data-rv href="https://www.youtube.com/watch?v=v3DlHxT-sQ8" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>Смотреть видео</a></div></header>
+
+<section class="lm-sec" id="plagin"><div class="wrap"><div class="lm" data-rv>
+<h2>Плагин и мастер-промпт</h2>
+<p>Плагин - это папка с инструкциями для нейронки. Кидаешь файл в чат Claude Code, и она умеет собирать мультики по озвучке: стикманы, декорации, камера, музыка и звуки. Внутри есть и 3D-версия - для героев, которых ты сделал в Tripo.</p>
+<p>Мастер-промпт предложит нишу, накидает 10 идей и напишет сценарий под озвучку. Он уже лежит внутри плагина, а отдельно работает в любом чате.</p>
+<div class="lm-btns">
+<a class="btn btn-main" href="multiki-pak.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span>Скачать всё паком</span></a>
+<a class="btn btn-ghost" href="Mastodont_Stickman.plugin" download><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span>Только плагин</span></a>
+</div>
+<div class="pr"><div class="pr-top"><span class="pr-lab">Мастер-промпт</span><button class="cp" type="button" data-copy="p1"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p1">Ты - сценарист коротких мультиков для ютуба, которые озвучивает голос за кадром. Веди меня по трём шагам. После каждого шага останавливайся и жди мой ответ. Пиши по-русски, простыми словами.
+
+ШАГ 1. НИША
+Одной строкой поздоровайся и покажи список. Я отвечу номером, например «3.5», или напишу свою тему.
+
+1. ДЕНЬГИ
+1.1 Почему одни копят, а другие нет · 1.2 Ошибки с деньгами · 1.3 Как устроены банки, кредиты, инфляция · 1.4 Истории взлётов и крахов
+2. ПСИХОЛОГИЯ
+2.1 Как нас обманывает мозг · 2.2 Манипуляции: как заметить и защититься · 2.3 Отношения · 2.4 Страхи и привычки
+3. ЧТО ЕСЛИ
+3.1 С Землёй · 3.2 С космосом · 3.3 С твоим телом · 3.4 История пошла иначе · 3.5 Будущее и нейронки
+4. НАУКА НА ПАЛЬЦАХ
+4.1 Тело человека · 4.2 Физика вокруг нас · 4.3 Космос · 4.4 Океан и животные · 4.5 Техника
+5. ИСТОРИЯ
+5.1 Древний мир · 5.2 Войны и битвы · 5.3 Загадки без ответа · 5.4 Правители и империи
+6. ВЫЖИВАНИЕ И СТРАШИЛКИ
+6.1 Как выжить, если... · 6.2 Катастрофы · 6.3 Жуткие реальные случаи
+
+В конце добавь: «Есть своя тема? Пиши её: &quot;своя тема: ...&quot; и длину ролика».
+
+ШАГ 2. ДЕСЯТЬ ИДЕЙ
+Дай ровно 10 идей под мой выбор. У каждой:
+- заголовок до 60 знаков, на который хочется нажать;
+- одна строка: что зритель увидит в первые три секунды и почему останется;
+- пометка, легко ли это нарисовать кодом: стикманы, простые декорации, понятные действия. Сложное для рисования не предлагай.
+Идеи должны быть разными: история, список, «что если», разбор ошибки, обратный отсчёт. Банальные заголовки выкидывай. Потом спроси номер. Напишу «ещё» - дай новые 10.
+Если я сразу дал свою тему, этот шаг пропусти.
+
+ШАГ 3. СЦЕНАРИЙ
+Сначала уточни одной строкой длину, если я её не назвал: 30 секунд, 1 минута, 2 минуты или 3-4 минуты. Считай 140 слов на минуту.
+
+Как строится текст:
+1. Крючок, первые 3-5 секунд. Сразу событие, странный факт или опасность. Никаких «всем привет».
+2. Ставка. Почему это касается зрителя. Говори с ним на «ты».
+3. Три-пять кусков по нарастающей. В каждом одно новое событие, которое можно показать. Каждый кусок заканчивается так, чтобы хотелось услышать следующий.
+4. Поворот. Самое сильное или неожиданное, ближе к концу.
+5. Последняя фраза, которую запомнят. Призыв одной строкой и по теме ролика.
+
+Как подавать:
+- ДЕНЬГИ: спокойно и по делу, с примерами из обычной жизни. Советов, куда вложить, не давай.
+- ПСИХОЛОГИЯ: с интригой, через ситуации, где зритель узнаёт себя.
+- ЧТО ЕСЛИ: по времени - первая секунда, час, день, год.
+- НАУКА: сложное через бытовые сравнения.
+- ИСТОРИЯ: начинай с самого острого момента, потом объясняй, как к нему пришли.
+- ВЫЖИВАНИЕ: чёткие правила по порядку, можно с чёрным юмором.
+
+Как оформить: таблицы не используй. Для каждого куска напиши так:
+[0:00-0:05] КРЮЧОК
+ГОЛОС: текст, который читает диктор
+КАДР: что нарисовать - кто в кадре, что делает, где, какая камера. Одно действие на кадр.
+ТЕКСТ В КАДРЕ: до трёх слов, если нужен
+
+После сценария дай:
+- чистый текст для озвучки одним куском, без пометок;
+- 3 заголовка и надпись на обложку на 2-4 слова;
+- список героев: кто это, как выглядит, чем отличается от остальных;
+- число слов и примерную длину.
+И спроси: «Поправить, сделать короче для Shorts или собираем мультик?»
+
+ПРАВИЛА
+- Пиши для уха: короткие фразы, числа словами, без скобок и сокращений в тексте диктора.
+- Цифры, имена, даты и исследования только настоящие. Не уверен - скажи об этом или убери.
+- Выдуманную историю так и называй выдуманной, за настоящую не выдавай.
+- Темы про манипуляции подавай как защиту, а не как инструкцию.
+- Каждая фраза должна двигать историю. Убрал фразу, и ничего не потерялось - она лишняя.</pre></div>
+</div></div></section>
+
+<section id="learn" style="padding-top:0"><div class="wrap"><h2 data-rv>Что ты научишься делать</h2><div class="cards">
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg><p>Ставить плагин в Claude Code одной фразой</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><p>Получать идеи и сценарий под свою нишу</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><p>Собирать мультик по озвучке, где каждый кадр нарисован кодом</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><p>Делать детальных 3D-героев из одной картинки</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-bone"/></svg><p>Оживлять их: скелет, движения, сцены в 3D</p></div>
+</div></div></section>
+
+<section id="tools" style="padding-top:0"><div class="wrap"><h2 data-rv>Что понадобится</h2><div class="tools">
+<a class="tool" data-rv href="https://claude.com/claude-code" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">Claude Code</span><span class="ds">Собирает мультик. Подойдёт и другая нейронка, которая работает с файлами на компе, например Codex</span></span><span class="pill">по подписке</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="https://elevenlabs.io/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><span class="txt"><span class="nm">ElevenLabs</span><span class="ds">Голос за кадром. Можно записать и свой</span></span><span class="pill free">есть бесплатный тариф</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="https://tripo.pxf.io/Gb52n2?p.invite_code=K6R0JJ" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><span class="txt"><span class="nm">Tripo</span><span class="ds">Герои в 3D из картинки. По ссылке 500 бонусных кредитов</span></span><span class="pill free">есть бесплатный тариф</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-comp"/></svg><span class="txt"><span class="nm">Компьютер</span><span class="ds">Мультик собирается на нём, поэтому рендер небыстрый. Около 1 ГБ на диске под программы</span></span></div>
+</div></div></section>
+
+<section id="steps" style="padding-top:0"><div class="wrap"><h2 data-rv>Шаги</h2>
+<article class="step" data-rv><div class="num">01</div><div class="step-body"><h3>Поставь плагин</h3><p class="lead">Скачай пак выше и распакуй. Открой Claude Code, новый чат в пустой папке, и перетащи туда файл Mastodont_Stickman.plugin.</p><div class="pr"><div class="pr-top"><span class="pr-lab">Пишем в чат</span><button class="cp" type="button" data-copy="p2"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p2">установи этот плагин и используй его на следующих шагах</pre></div><ul class="acts"><li>Программы для рендера нейронка поставит сама, руками ничего не нужно</li><li>Когда скажет, что всё готово, оставайся в этом же чате</li></ul><div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Не Claude Code?</b>Переименуй файл плагина в .zip, распакуй и дай папку своей нейронке с той же фразой.</div></div></div></article>
+<article class="step" data-rv><div class="num">02</div><div class="step-body"><h3>Напиши сценарий</h3><p class="lead">Скопируй мастер-промпт с начала страницы и вставь в чат. Если плагин стоит, хватит команды <span class=chip>/master-prompt</span>.</p><ul class="acts"><li>Выбери нишу номером, например 3.5</li><li>Получишь 10 идей с заголовками - выбери одну или впиши свою</li></ul><div class="pr"><div class="pr-top"><span class="pr-lab">Своя тема, как в ролике</span><button class="cp" type="button" data-copy="p3"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p3">своя тема: гайд по выживанию, когда мир захватила нейронка. роботы на улицах, где прятаться, где брать еду, зачем противогаз. длина 2 минуты</pre></div></div></article>
+<article class="step" data-rv><div class="num">03</div><div class="step-body"><h3>Озвучь</h3><p class="lead">Самый простой путь: вставь текст в ElevenLabs, выбери голос и скачай mp3. Второй - подключить ElevenLabs к нейронке, чтобы она озвучивала сама.</p><div class="pr"><div class="pr-top"><span class="pr-lab">Подключаем ElevenLabs</span><button class="cp" type="button" data-copy="p4"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p4">хочу подключить тебе ElevenLabs. проведи меня по шагам: где взять API-ключ и куда его безопасно положить. потом предложи 3 русских голоса, дай послушать по одной фразе и озвучь сценарий тем, который я выберу</pre></div><div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Поставь лимит на ключ</b>При создании ключа есть поле с лимитом кредитов. Сам ключ никому не показывай.</div></div></div></article>
+<article class="step" data-rv><div class="num">04</div><div class="step-body"><h3>Собери первый мультик</h3><p class="lead">Кидай mp3 в тот же чат.</p><div class="pr"><div class="pr-top"><span class="pr-lab">Пишем в чат</span><button class="cp" type="button" data-copy="p5"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p5">вот озвучка. собери по ней мультик плагином, который мы поставили. стиль выбери сам, текст в кадре по-русски</pre></div><ul class="acts"><li>Нейронка разберёт озвучку по словам, порежет на кадры и под каждую фразу нарисует сцену кодом</li><li>У меня на две минуты вышло 65 сцен</li><li>Не нравится кадр - пиши обычными словами, что поменять</li></ul><div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Сколько ждать</b>Долго считает не нейронка, а твой комп. Сначала проси черновик, чистовик - когда всё нравится.</div></div></div></article>
+<figure class="shot" data-par><div class="shot-frame"><img src="img/ulica.jpg" width="2048" height="1152" alt="Мастодонт бежит по ночной улице от строя роботов" loading="lazy"></div><figcaption><span class="k">Первый мультик готов</span>Но герои пока из кубиков и шариков</figcaption></figure>
+<article class="step" data-rv><div class="num">05</div><div class="step-body"><h3>Сделай героев</h3><p class="lead">Код хорошо ставит свет и камеру, но детального героя не слепит. Поэтому героев делаем в Tripo: вкладка «Создать изображение», квадрат 1:1, высокое разрешение.</p><div class="pr"><div class="pr-top"><span class="pr-lab">Робот-убийца</span><button class="cp" type="button" data-copy="p6"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p6">Страшный постапокалиптический робот-убийца в полный рост, вид строго спереди. Строгая Т-поза: руки прямо в стороны на уровне плеч, ладони вниз, ноги чуть расставлены, смотрит прямо в камеру. Тяжёлая широкоплечая машина, открытый механический скелет как кости: стальные рёбра, позвоночник, поршни вместо сухожилий, стальные пальцы. Голова - побитая стальная маска-череп с двумя тёмно-красными глазами без свечения. Броня сварена из ржавого мусора: разные листы, куски машин, болты, цепи. Вмятины от пуль, гарь, облезлая краска. На правом плече тяжёлый пулемёт, через грудь лента патронов. Стилизованный 3D-рендер игрового персонажа, не фотореализм. Один персонаж, в руках ничего, без текста. Ровный светло-серый фон, мягкий ровный свет, виден целиком с отступом от краёв.</pre></div><div class="pr"><div class="pr-top"><span class="pr-lab">Бабушка из погреба</span><button class="cp" type="button" data-copy="p7"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p7">Русская бабушка лет семидесяти пяти в полный рост, невысокая и плотная, вид строго спереди. Строгая Т-поза: руки прямо в стороны на уровне плеч, ладони вниз, ноги чуть расставлены, смотрит прямо в камеру. Фиолетовое платье до колен с длинными рукавами, сверху тёмный вязаный жилет, плотные бежевые чулки, простые чёрные туфли. Седые волосы собраны в тугой круглый пучок цельной формой, без отдельных прядей. Круглые очки в тонкой оправе, упрямая хитрая усмешка. Стилизованный 3D-рендер игрового персонажа, не фотореализм. Один персонаж, в руках ничего, без текста. Ровный светло-серый фон, мягкий ровный свет, видна целиком с отступом от краёв.</pre></div><div class="pr"><div class="pr-top"><span class="pr-lab">Дрон-разведчик</span><button class="cp" type="button" data-copy="p8"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p8">Дрон-разведчик, вид строго спереди, камера на высоте дрона. Симметричный квадрат: компактный скруглённый корпус из тёмной стали, четыре коротких толстых луча к углам, на каждом винт целиком внутри толстого круглого кольца. Одна большая круглая камера тёмно-красного цвета без свечения спереди. Две короткие толстые антенны сверху, две короткие опоры снизу. Крупные простые формы, без тонких деталей и проводов, поцарапанная краска. Стилизованный 3D-рендер игрового предмета, не фотореализм. Один предмет, без текста. Ровный светло-серый фон, мягкий ровный свет, виден целиком с отступом от краёв.</pre></div><ul class="acts"><li>Герой стоит в Т-позе: руки прямо в стороны. Так нейронка поймёт, где у него что</li><li>Проверь пальцы: слиплись на картинке - превратятся в кашу в 3D, лучше сделать заново</li></ul><div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Свой герой</b>Напиши в чат с плагином <span class=chip>/tripo-geroi</span> и опиши, кто нужен. Нейронка соберёт промпт сама.</div></div></div></article>
+<article class="step" data-rv><div class="num">06</div><div class="step-body"><h3>Из картинки в 3D со скелетом</h3><ul class="acts"><li>Нажми «создать мультивид» - появятся виды справа, слева и сзади</li><li>Запусти многоракурсную 3D-модель в максимальном качестве</li><li>Сожми сетку примерно до 20 000 граней: тяжёлую модель сложно анимировать</li><li>Жми Rig, тип «гуманоид» - Tripo сам найдёт руки, ноги и пальцы. Дрону скелет не нужен</li><li>Проверь на готовом движении и выгрузи в формате GLB</li></ul><div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><div><b>Tripo по моей ссылке</b>500 бонусных кредитов и минус 60% на первый месяц: <a href="https://tripo.pxf.io/Gb52n2?p.invite_code=K6R0JJ" target="_blank" rel="noopener" style="color:var(--a1)">открыть Tripo</a></div></div></div></article>
+<article class="step" data-rv><div class="num">07</div><div class="step-body"><h3>Собери мультик в 3D</h3><p class="lead">Сложи героев в папку models рядом с проектом и кинь в чат озвучку.</p><div class="pr"><div class="pr-top"><span class="pr-lab">Пишем в чат</span><button class="cp" type="button" data-copy="p9"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать</span></button></div><pre class="pr-body" id="p9">в папке models лежат мои 3D-герои из Tripo. вот озвучка. собери по ней 3D-мультик с этими героями нашим плагином. сцены и движения придумай сам, текст в кадре по-русски. сначала покажи листы кадров, потом делай чистовик</pre></div><ul class="acts"><li>Нейронка поделит работу на сцены, а каждую сцену проверит по кадрам</li><li>У меня полминуты собирались часа полтора-два</li></ul><div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Мало эмоций?</b>Проси конкретно: «в этом кадре она танцует», «переозвучь с криком», «камеру ближе к лицу».</div></div></div></article>
+<article class="step" data-rv><div class="num">08</div><div class="step-body"><h3>Выбери одну нишу</h3><ul class="acts"><li>Возьми широкую тему: психология, деньги, история, наука, «что если»</li><li>Найди внутри неё поднишу и строй канал вокруг неё - так появится узнаваемый стиль</li><li>Меняй героев, цвета и подачу. Нейронка - инструмент, а канал выделят твои идеи</li></ul></div></article>
+</div></section>
+
+<section id="links" style="padding-top:0"><div class="wrap"><h2 data-rv>Все ссылки</h2><div class="tools">
+<a class="tool" data-rv href="https://tripo.pxf.io/Gb52n2?p.invite_code=K6R0JJ" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><span class="txt"><span class="nm">Tripo</span><span class="ds">500 бонусных кредитов и минус 60% на первый месяц</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="https://claude.com/claude-code" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="txt"><span class="nm">Claude Code</span><span class="ds">Приложение, в котором собираем мультик</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="https://elevenlabs.io/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><span class="txt"><span class="nm">ElevenLabs</span><span class="ds">Озвучка</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="master-prompt.txt" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="txt"><span class="nm">Мастер-промпт файлом</span><span class="ds">Тот же текст, что наверху</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="prompty-geroev.txt" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="txt"><span class="nm">Промпты героев файлом</span><span class="ds">Шаблоны видов и три готовых героя</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+</div></div></section>
+
+<div class="wrap"><figure class="shot" data-par><div class="shot-frame"><img src="img/podval.jpg" width="2048" height="1152" alt="Мастодонт открывает люк в подвал, над ним дрон с красным огнём" loading="lazy"></div><figcaption><span class="k">Последний подвал</span>Нейронка - инструмент. Истории придумываешь ты</figcaption></figure></div>
+
+<div class="hub"><div class="wrap"><a href="https://aimastodont.com/" target="_blank" rel="noopener">Материалы ко всем роликам - <b>на Хабе</b><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a></div></div>
+<footer><div class="wrap f-in"><span class="brand">Мастодонт</span><span class="tag">AI и нейросети - просто, по делу</span><a href="https://www.youtube.com/watch?v=v3DlHxT-sQ8" target="_blank" rel="noopener">Смотреть на YouTube</a></div></footer>
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll("[data-rv]").forEach(function(el,i){
+  if(reduce){el.classList.add("in");return}
+  var inHero=!!el.closest(".hero");
+  if(!inHero && el.getBoundingClientRect().top < innerHeight*1.05){
+    setTimeout(function(){el.classList.add("in")},420+(i%6)*90);
+    return;
+  }
+  el.style.transitionDelay=(i%6*70)+"ms";io.observe(el);
+});
+
+var bar=document.getElementById("bar"),hero=document.getElementById("heroimg");
+var shots=[].slice.call(document.querySelectorAll(".shot-frame img"));
+var ticking=false;
+function frame(){
+  ticking=false;
+  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?Math.min(y/h,1)*100:0)+"%";
+  if(reduce)return;
+  if(hero && y<innerHeight*1.4)hero.style.transform="translate3d(0,"+(y*.06).toFixed(1)+"px,0)";
+  shots.forEach(function(im){
+    var r=im.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    p=Math.max(-1,Math.min(1,p));
+    var t=p*-18;
+    var s=1+Math.abs(t)*2/r.height;
+    im.style.transform="translate3d(0,"+t.toFixed(1)+"px,0) scale("+s.toFixed(4)+")";
+  });
+}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener("scroll",req,{passive:true});
+addEventListener("resize",req);
+frame();
+
+var aura=document.getElementById("aura");
+if(!reduce)addEventListener("pointermove",function(e){
+  aura.style.left=e.clientX+"px";aura.style.top=e.clientY+"px";
+},{passive:true});
+
+if(!reduce)document.querySelectorAll(".card").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+    var r=c.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform="rotateY("+(x*7).toFixed(2)+"deg) rotateX("+(-y*7).toFixed(2)+"deg) translateZ(14px)";
+  });
+  c.addEventListener("pointerleave",function(){c.style.transform=""});
+});
+
+/* копирование инструкции: берём текст блока как есть, без правок */
+function fallbackCopy(t){
+  var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);return ok?Promise.resolve():Promise.reject();
+}
+document.querySelectorAll("[data-copy]").forEach(function(lb){
+  lb.addEventListener("click",function(){
+    var t=document.getElementById(lb.dataset.copy).textContent;
+    var p=(navigator.clipboard&&window.isSecureContext)?navigator.clipboard.writeText(t).catch(function(){return fallbackCopy(t)}):fallbackCopy(t);
+    p.then(function(){
+      var s=lb.querySelector("span");s.textContent="Скопировано!";lb.classList.add("done");
+      clearTimeout(lb._t);lb._t=setTimeout(function(){s.textContent="Скопировать";lb.classList.remove("done")},2000);
+    });
+  });
+});
+})();
+</script>
+</body></html>
